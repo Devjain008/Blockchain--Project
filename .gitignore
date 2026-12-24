@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# Hardhat build artifacts & cache
+cache/
+artifacts/
+typechain-types/
+
+# Coverage & logs
+coverage/
+coverage.json
+*.log
+npm-debug.log*
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

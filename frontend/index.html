@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Reward System — CRS Portal</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%237c3aed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700' font-size='22'%3ECRS%3C/text%3E%3C/svg%3E"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="app-shell logged-out" id="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation" hidden>
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        </div>
+        <div>
+          <h1 class="brand-title">Campus Reward System</h1>
+          <p class="brand-subtitle">POINTS PORTAL</p>
+        </div>
+      </div>
+
+      <div>
+        <p class="sidebar-section-label">Workspace</p>
+        <nav class="nav-list" aria-label="Sections">
+          <button type="button" class="nav-item active" data-view="dashboard" id="nav-dashboard" aria-current="page">
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            Overview
+          </button>
+          <button type="button" class="nav-item" data-view="admin" id="nav-admin" hidden>
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.5 5 5.5.8-4 3.9.9 5.5L12 14.6 7.1 17.2l.9-5.5-4-3.9 5.5-.8z"/></svg>
+            Admin overview
+          </button>
+          <button type="button" class="nav-item" data-view="requests" id="nav-requests" hidden>
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+            Pending requests
+          </button>
+          <button type="button" class="nav-item" data-view="teacher" id="nav-teacher" hidden>
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>
+            Teacher overview
+          </button>
+          <button type="button" class="nav-item" data-view="issue">
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6 6 .9-4.5 4.3 1.1 6.3L12 16.5 6.4 19.5l1.1-6.3L3 8.9 9 8z"/></svg>
+            Send / check token
+          </button>
+          <button type="button" class="nav-item" data-view="allowance" id="nav-allowance">
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Coordinator limit
+          </button>
+          <button type="button" class="nav-item" data-view="student" id="nav-student" hidden>
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            Student overview
+          </button>
+          <button type="button" class="nav-item" data-view="student-groups" id="nav-student-groups" hidden>
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>
+            Group / batch
+          </button>
+          <button type="button" class="nav-item" data-view="student-history" id="nav-student-history" hidden>
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            History
+          </button>
+          <button type="button" class="nav-item" data-view="coordinator" id="nav-coordinator" hidden>
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>
+            Give points
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="network-switch-row" id="network-switch-row" hidden>
+          <select id="target-chain-select" aria-label="Target network">
+            <option value="31337">Hardhat Local (31337)</option>
+            <option value="11155111">Sepolia (11155111)</option>
+          </select>
+          <button type="button" class="btn btn-secondary btn-sm" id="switch-network-btn">
+            Switch network
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-breadcrumb">
+          <span>Workspace</span>
+          <span>/</span>
+          <strong id="page-heading">Login</strong>
+        </div>
+
+        <div class="wallet-controls">
+          <button type="button" class="btn btn-primary" id="connect-btn" hidden>
+            Connect MetaMask
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" id="topbar-logout-btn" hidden>
+            Sign out
+          </button>
+          <div class="profile-menu-wrap" id="profile-menu-wrap" hidden>
+            <button
+              type="button"
+              class="profile-avatar-btn"
+              id="profile-menu-btn"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              aria-controls="profile-dropdown"
+              aria-label="Open profile menu"
+            >
+              CR
+            </button>
+            <div class="profile-dropdown" id="profile-dropdown" role="menu" hidden>
+              <div class="profile-dropdown-header">
+                <p class="profile-dropdown-name" id="pm-name">User</p>
+                <span class="badge badge-indigo" id="pm-role-badge">Role</span>
+                <div class="profile-dropdown-addr-row">
+                  <code id="pm-address">0x0000...0000</code>
+                  <button type="button" class="copy-chip-btn" id="pm-copy-btn" aria-label="Copy address" title="Copy address"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+                </div>
+              </div>
+              <div class="profile-dropdown-list" id="pm-menu-list"></div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div
+        class="alert-banner"
+        id="status-banner"
+        role="status"
+        aria-live="polite"
+        hidden
+      ></div>
+
+      <main id="main-content" class="content">
+        <!-- View 1: Achievement dashboard -->
+        <section class="view-section" id="view-dashboard" aria-labelledby="page-heading" hidden>
+          <div class="stats-grid" id="dashboard-summary-grid">
+            <article class="card stat-card">
+              <p class="stat-label">Token Name</p>
+              <p class="stat-value" id="token-name">—</p>
+            </article>
+            <article class="card stat-card">
+              <p class="stat-label">Symbol</p>
+              <p class="stat-value" id="token-symbol">—</p>
+            </article>
+            <article class="card stat-card">
+              <p class="stat-label">Total Supply</p>
+              <p class="stat-value" id="token-supply">—</p>
+            </article>
+            <article class="card stat-card highlight">
+              <p class="stat-label">Your Balance</p>
+              <p class="stat-value" id="own-balance">—</p>
+            </article>
+          </div>
+
+          <section class="card" id="dashboard-category-card" style="margin-bottom: 1.25rem;" hidden>
+            <div class="card-header">
+              <h3>Quick Issue by Category</h3>
+            </div>
+            <div class="category-grid">
+              <button type="button" class="category-tile dashboard-tile" data-category="Volunteering">
+                <span class="tile-title">Volunteering</span>
+                <span class="tile-desc">Community &amp; campus service</span>
+              </button>
+              <button type="button" class="category-tile dashboard-tile" data-category="Academic">
+                <span class="tile-title">Academic activity</span>
+                <span class="tile-desc">Research, grades &amp; honors</span>
+              </button>
+              <button type="button" class="category-tile dashboard-tile" data-category="Mentoring">
+                <span class="tile-title">Mentoring</span>
+                <span class="tile-desc">Peer tutoring &amp; guidance</span>
+              </button>
+            </div>
+          </section>
+
+          <div class="dashboard-grid">
+            <section class="card" aria-labelledby="milestones-title">
+              <div class="card-header">
+                <h3 id="milestones-title">Earned CRS Milestones</h3>
+                <span class="badge badge-indigo" id="milestone-progress">0 / 3 reached</span>
+              </div>
+              <ol class="milestone-list" id="milestone-list">
+                <li class="milestone-item" data-threshold="50">
+                  <span class="milestone-marker" aria-hidden="true">50</span>
+                  <div>
+                    <p class="milestone-name">50 CRS Earned</p>
+                    <p class="milestone-desc">Starter campus achievement milestone.</p>
+                  </div>
+                  <span class="milestone-state">Locked</span>
+                </li>
+                <li class="milestone-item" data-threshold="100">
+                  <span class="milestone-marker" aria-hidden="true">100</span>
+                  <div>
+                    <p class="milestone-name">100 CRS Earned</p>
+                    <p class="milestone-desc">Scholar contribution milestone.</p>
+                  </div>
+                  <span class="milestone-state">Locked</span>
+                </li>
+                <li class="milestone-item" data-threshold="250">
+                  <span class="milestone-marker" aria-hidden="true">250</span>
+                  <div>
+                    <p class="milestone-name">250 CRS Earned</p>
+                    <p class="milestone-desc">Dean's honor reward milestone.</p>
+                  </div>
+                  <span class="milestone-state">Locked</span>
+                </li>
+              </ol>
+            </section>
+
+            <section class="card" aria-labelledby="activity-title">
+              <div class="card-header">
+                <h3 id="activity-title">Recent Activity</h3>
+                <button type="button" class="btn btn-ghost btn-sm" id="clear-activity-btn">
+                  Clear
+                </button>
+              </div>
+              <ul
+                class="activity-list"
+                id="activity-list"
+                aria-live="polite"
+                aria-relevant="additions text"
+              >
+                <li class="activity-empty">
+                  No activity yet. Connect MetaMask to interact with Campus Reward System.
+                </li>
+              </ul>
+            </section>
+          </div>
+        </section>
+
+        <!-- View 2: Send / check token -->
+        <section class="view-section" id="view-issue" aria-label="Send / check token" hidden>
+          <div class="workspace-header-row">
+            <div>
+              <p class="workspace-eyebrow">Tokens</p>
+              <h2 class="workspace-title">Send / check token</h2>
+              <p class="workspace-subtitle">Check any wallet balance, reward a student, or send CRS to an approved teacher.</p>
+            </div>
+          </div>
+
+          <div class="card" id="issue-check-balance-card" style="margin-bottom: 1.25rem;">
+            <div class="card-header" style="margin-bottom: 0.35rem;">
+              <h3>Check Token Balance</h3>
+            </div>
+            <form id="issue-lookup-form" class="inline-lookup-form" novalidate>
+              <input
+                id="issue-lookup-address"
+                type="text"
+                placeholder="Paste wallet address (0x...)"
+                aria-label="Wallet address to check balance"
+                autocomplete="off"
+                required
+              />
+              <button type="submit" class="btn btn-secondary" id="issue-lookup-btn">Check Balance</button>
+            </form>
+            <div class="lookup-result" id="issue-lookup-result" aria-live="polite" hidden></div>
+          </div>
+
+          <div class="two-col-grid equal-cards-grid" id="issue-send-grid">
+            <div class="card">
+              <h3>Send to Student</h3>
+              <p class="card-subtitle">
+                Pick a reward category, enter the student address and CRS amount, then preview before sending.
+              </p>
+
+              <div class="field">
+                <span class="field-label" id="category-label">Reward Category</span>
+                <div class="category-grid" role="group" aria-labelledby="category-label">
+                  <button
+                    type="button"
+                    class="category-tile"
+                    data-category="Volunteering"
+                    aria-pressed="false"
+                  >
+                    <span class="tile-title">Volunteering</span>
+                    <span class="tile-desc">Community &amp; campus service</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="category-tile"
+                    data-category="Academic"
+                    aria-pressed="false"
+                  >
+                    <span class="tile-title">Academic</span>
+                    <span class="tile-desc">Research, grades &amp; honors</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="category-tile"
+                    data-category="Mentoring"
+                    aria-pressed="false"
+                  >
+                    <span class="tile-title">Mentoring</span>
+                    <span class="tile-desc">Peer tutoring &amp; guidance</span>
+                  </button>
+                </div>
+              </div>
+
+              <form id="issue-form" novalidate>
+                <div class="field">
+                  <label for="issue-recipient">Recipient Address</label>
+                  <input
+                    id="issue-recipient"
+                    type="text"
+                    placeholder="0x..."
+                    autocomplete="off"
+                    required
+                  />
+                </div>
+                <div class="field">
+                  <label for="issue-amount">Reward Amount (CRS)</label>
+                  <input
+                    id="issue-amount"
+                    type="number"
+                    min="0"
+                    step="any"
+                    placeholder="100"
+                    required
+                  />
+                </div>
+                <button type="submit" class="btn btn-primary btn-full" id="issue-preview-btn">
+                  Preview Reward
+                </button>
+              </form>
+
+              <div class="preview-panel" id="issue-preview-panel" hidden>
+                <div class="preview-header">
+                  <h4>Confirm Reward Details</h4>
+                  <span class="badge badge-indigo" id="preview-category-badge">Category</span>
+                </div>
+                <dl class="preview-details">
+                  <div>
+                    <dt>Recipient</dt>
+                    <dd><code id="preview-recipient">—</code></dd>
+                  </div>
+                  <div>
+                    <dt>Amount</dt>
+                    <dd id="preview-amount">—</dd>
+                  </div>
+                </dl>
+                <div class="btn-row">
+                  <button
+                    type="button"
+                    class="btn btn-primary tx-action-btn"
+                    id="issue-confirm-btn"
+                  >
+                    Confirm &amp; Send
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-secondary"
+                    id="issue-cancel-btn"
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card" id="admin-send-teacher-card" hidden>
+              <h3>Send to Teacher</h3>
+              <p class="card-subtitle">
+                Send CRS points from your treasury wallet to an approved Teacher.
+              </p>
+              <form id="admin-send-teacher-form" novalidate>
+                <div class="field">
+                  <label for="admin-teacher-select">Approved Teacher</label>
+                  <select id="admin-teacher-select" required>
+                    <option value="">No approved teachers yet</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="admin-teacher-amount">Amount (CRS)</label>
+                  <input
+                    id="admin-teacher-amount"
+                    type="number"
+                    min="0"
+                    step="any"
+                    placeholder="500"
+                    required
+                  />
+                  <div class="preset-row" aria-label="Quick amounts">
+                    <button type="button" class="preset-pill" data-admin-amount="100">100 CRS</button>
+                    <button type="button" class="preset-pill" data-admin-amount="250">250 CRS</button>
+                    <button type="button" class="preset-pill" data-admin-amount="500">500 CRS</button>
+                  </div>
+                  <p class="muted-text" id="admin-available-hint" style="margin: 0.35rem 0 0; font-size: 0.8rem;">
+                    Available: —
+                  </p>
+                </div>
+                <div class="privacy-callout" style="margin: 0.25rem 0 1rem;">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:2px;" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                  <div>
+                    <strong>Direct treasury transfer</strong>
+                    <span>Tokens move directly to the selected approved teacher's MetaMask wallet on-chain.</span>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full tx-action-btn" id="admin-send-teacher-btn">
+                  Send CRS to Teacher
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <div class="card" id="issue-receipt-card" aria-live="polite" style="margin-top: 1.25rem;" hidden>
+            <div class="card-header">
+              <h3>Reward Receipt</h3>
+              <span class="badge badge-indigo" id="receipt-category-badge">Category</span>
+            </div>
+            <p class="card-subtitle">
+              Session receipt (kept in memory for this page only).
+            </p>
+            <dl class="preview-details" id="receipt-details"></dl>
+          </div>
+        </section>
+
+        <!-- View 3: Wallet balance -->
+        <section class="view-section" id="view-balance" aria-label="Wallet balance" hidden>
+          <div class="two-col-grid">
+            <div class="card">
+              <h3>Your Wallet Balance</h3>
+              <p class="card-subtitle">Live balance for your active MetaMask account.</p>
+              <div class="balance-showcase">
+                <span class="balance-big" id="wallet-own-balance">—</span>
+                <span class="balance-unit" id="wallet-unit">CRS</span>
+              </div>
+              <p class="muted-text" id="wallet-own-address">Connect wallet to view address</p>
+            </div>
+
+            <div class="card">
+              <h3>Check Another Balance</h3>
+              <p class="card-subtitle">Enter any wallet address to see its CRS balance.</p>
+              <form id="lookup-form" novalidate>
+                <div class="field">
+                  <label for="lookup-address">Wallet Address</label>
+                  <input
+                    id="lookup-address"
+                    type="text"
+                    placeholder="0x..."
+                    autocomplete="off"
+                    required
+                  />
+                </div>
+                <button type="submit" class="btn btn-primary">Check Balance</button>
+              </form>
+              <div class="lookup-result" id="lookup-result" aria-live="polite" hidden></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- View 4: Mentor allowance -->
+        <section class="view-section" id="view-allowance" aria-label="Mentor allowance" hidden>
+          <div class="two-col-grid">
+            <div class="card" id="mentor-set-card">
+              <h3>Coordinator limit</h3>
+              <p class="card-subtitle">
+                Choose a coordinator and set, check, or remove how many CRS points they can send from your wallet.
+              </p>
+              <form id="approve-form" novalidate>
+                <div class="field">
+                  <label for="mentor-select">Mentor</label>
+                  <select id="mentor-select" required>
+                    <option value="">Select a mentor...</option>
+                    <option value="__manual__">Enter address manually</option>
+                  </select>
+                </div>
+                <div class="field" id="mentor-manual-wrap" hidden>
+                  <label for="mentor-address">Mentor Address</label>
+                  <input
+                    id="mentor-address"
+                    type="text"
+                    placeholder="0x..."
+                    autocomplete="off"
+                  />
+                </div>
+                <div class="lookup-result" id="set-remaining-limit" aria-live="polite" hidden></div>
+                <div class="field" style="margin-top: 1rem;">
+                  <label for="mentor-amount">Amount (CRS)</label>
+                  <input
+                    id="mentor-amount"
+                    type="number"
+                    min="0"
+                    step="any"
+                    placeholder="50"
+                    required
+                  />
+                </div>
+                <div class="btn-row">
+                  <button type="submit" class="btn btn-primary tx-action-btn" id="approve-submit-btn">
+                    Set limit
+                  </button>
+                  <button type="button" class="btn btn-secondary tx-action-btn" id="revoke-btn">
+                    Remove limit
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card" id="mentor-spend-card">
+              <h3>Give points from my limit</h3>
+              <p class="card-subtitle">
+                Send CRS points to a student using a limit granted to your connected wallet.
+              </p>
+              <p class="muted-text" id="mentor-connected-note" style="margin-bottom: 1rem;">
+                Mentor: —
+              </p>
+              <form id="transfer-from-form" novalidate>
+                <div class="field">
+                  <label for="tf-from-select">Who gave the limit</label>
+                  <select id="tf-from-select" required>
+                    <option value="">Select who gave the limit...</option>
+                    <option value="__manual__">Enter address manually</option>
+                  </select>
+                </div>
+                <div class="field" id="tf-from-manual-wrap" hidden>
+                  <label for="tf-from">Address who gave the limit</label>
+                  <input id="tf-from" type="text" placeholder="0x..." autocomplete="off" />
+                </div>
+                <div class="lookup-result" id="spend-remaining-limit" aria-live="polite" hidden></div>
+                <div class="field" style="margin-top: 1rem;">
+                  <label for="tf-to-select">Student</label>
+                  <select id="tf-to-select" required>
+                    <option value="">Select a student...</option>
+                    <option value="__manual__">Enter address manually</option>
+                  </select>
+                </div>
+                <div class="field" id="tf-to-manual-wrap" hidden>
+                  <label for="tf-to">Student Address</label>
+                  <input id="tf-to" type="text" placeholder="0x..." autocomplete="off" />
+                </div>
+                <div class="field">
+                  <label for="tf-amount">Amount (CRS)</label>
+                  <input id="tf-amount" type="number" min="0" step="any" placeholder="30" required />
+                </div>
+                <button type="submit" class="btn btn-primary tx-action-btn" id="tf-submit-btn">
+                  Send
+                </button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- View 5: Role access & onboarding -->
+        <section class="view-section active" id="view-roles" aria-label="Role access">
+          <div class="auth-split" id="auth-split-shell">
+            <div class="auth-form-panel">
+              <div class="auth-form-inner">
+                <div id="prelogin-choices">
+                  <div id="login-hero">
+                    <div class="brand-badge" style="margin: 0 auto 0.75rem;" aria-hidden="true">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                    </div>
+                    <p class="auth-eyebrow">ACCOUNT ACCESS</p>
+                    <h2 class="auth-title">Welcome to Campus Reward System</h2>
+                    <p class="auth-subtitle">Choose how you'd like to enter the campus points portal.</p>
+                  </div>
+
+                  <div hidden>
+                    <button type="button" id="auth-tab-student"></button>
+                    <button type="button" id="auth-tab-staff"></button>
+                  </div>
+
+                  <div class="auth-cards-grid">
+
+                  <div class="auth-role-card" id="student-signin-panel">
+                    <div class="auth-role-card-head">
+                      <div class="auth-role-icon" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                      </div>
+                      <div>
+                        <h3 id="student-card-heading">Student</h3>
+                        <p id="student-card-sub">Track your balance and see group activity.</p>
+                      </div>
+                    </div>
+
+                    <div id="student-login-mode">
+                      <form id="student-login-form" novalidate>
+                        <div class="field" id="student-saved-wrap">
+                          <label for="student-login-username">Username</label>
+                          <input
+                            id="student-login-username"
+                            type="text"
+                            maxlength="20"
+                            placeholder="e.g. rahul_01"
+                            autocomplete="off"
+                            autofocus
+                            required
+                          />
+                          <p class="field-error" id="student-login-error" hidden></p>
+                        </div>
+
+                        <div class="field">
+                          <label for="student-login-address">Wallet address</label>
+                          <input
+                            id="student-login-address"
+                            type="text"
+                            placeholder="0x..."
+                            autocomplete="off"
+                            required
+                          />
+                          <p class="field-error" id="student-login-address-error" hidden></p>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-full" id="open-student-profile-btn" disabled>
+                          Continue
+                        </button>
+                      </form>
+
+                      <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; margin-top: 0.65rem;">
+                        <button type="button" class="auth-link-btn" id="goto-student-register-btn" style="margin-top: 0;">
+                          Create a student profile
+                        </button>
+                        <button
+                          type="button"
+                          class="auth-link-btn"
+                          id="forgot-username-btn"
+                          aria-expanded="false"
+                          aria-controls="forgot-username-note"
+                          style="margin-top: 0; font-size: 0.82rem;"
+                        >
+                          Forgot username?
+                        </button>
+                      </div>
+                      <p
+                        class="muted-text"
+                        id="forgot-username-note"
+                        role="status"
+                        aria-live="polite"
+                        style="margin: 0.45rem 0 0; font-size: 0.82rem; padding: 0.55rem 0.75rem; border-radius: 8px; background: var(--violet-soft); color: var(--indigo-dark);"
+                        hidden
+                      >
+                        Ask your teacher or admin. They can find your username in their student list.
+                      </p>
+                      <p class="muted-text" style="margin: 0.5rem 0 0; font-size: 0.78rem;">
+                        Prototype: no password. View-only access; groups and coordinator access are saved in this browser only.
+                      </p>
+                    </div>
+
+                    <div id="student-register-screen" hidden>
+                      <button type="button" class="auth-back-link" id="back-to-login-btn" style="margin-bottom: 0.75rem;">
+                        ← Back to login
+                      </button>
+                      <form id="student-register-form" novalidate>
+                        <div class="field">
+                          <label for="student-reg-nickname">Username</label>
+                          <input
+                            id="student-reg-nickname"
+                            type="text"
+                            maxlength="20"
+                            placeholder="e.g. rahul_01"
+                            autocomplete="off"
+                            required
+                          />
+                          <p class="availability-hint" id="student-availability-status" aria-live="polite" hidden></p>
+                          <p class="field-error" id="student-reg-error" hidden></p>
+                          <p class="muted-text" style="margin: 0.3rem 0 0;">
+                            3–20 characters. Letters, numbers, and underscores only.
+                          </p>
+                        </div>
+
+                        <div class="privacy-callout" style="margin: 0.75rem 0 0.9rem;">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:2px;" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                          <div>
+                            <strong>Prototype: no password. Profiles are saved in this browser only.</strong>
+                            <span>Do not enter real names, email, or enrollment numbers.</span>
+                          </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-full" id="student-reg-btn" disabled>
+                          Create student profile
+                        </button>
+                      </form>
+                    </div>
+                  </div>
+
+                  <div class="auth-role-card" id="staff-login-card">
+                    <div class="auth-role-card-head">
+                      <div class="auth-role-icon" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="16" cy="12" r="1.5"/></svg>
+                      </div>
+                      <div>
+                        <h3 id="staff-card-heading">Staff</h3>
+                        <p id="staff-card-sub">Teachers and admins sign in with MetaMask.</p>
+                      </div>
+                    </div>
+
+                    <div id="staff-login-mode">
+                      <button type="button" class="btn btn-primary btn-full" id="staff-connect-btn">
+                        <span class="btn-spinner" id="staff-connect-spinner" hidden aria-hidden="true"></span>
+                        <span id="staff-connect-label">Login with MetaMask</span>
+                      </button>
+
+                      <div style="display: flex; align-items: center; gap: 0.75rem; margin: 0.9rem 0; color: var(--text-muted); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em;">
+                        <span style="flex: 1; height: 1px; background: var(--border);"></span>
+                        <span>OR</span>
+                        <span style="flex: 1; height: 1px; background: var(--border);"></span>
+                      </div>
+
+                      <form id="staff-login-form" novalidate>
+                        <div class="field">
+                          <label for="staff-login-name">Name</label>
+                          <input
+                            id="staff-login-name"
+                            type="text"
+                            maxlength="32"
+                            placeholder="e.g. prof_alice"
+                            autocomplete="off"
+                          />
+                        </div>
+                        <div class="field">
+                          <label for="staff-login-address">Address</label>
+                          <input
+                            id="staff-login-address"
+                            type="text"
+                            placeholder="0x..."
+                            autocomplete="off"
+                          />
+                        </div>
+                        <button type="submit" class="btn btn-secondary btn-full" id="staff-name-addr-btn">
+                          Login with Name &amp; Address
+                        </button>
+                      </form>
+                      <button type="button" class="auth-link-btn" id="staff-create-account-btn" style="margin-top: 0.6rem;">
+                        Create staff account
+                      </button>
+                    </div>
+
+                    <div id="staff-create-screen" hidden>
+                      <button type="button" class="auth-back-link" id="back-to-staff-login-btn" style="margin-bottom: 0.75rem;">
+                        ← Back to staff login
+                      </button>
+                      <form id="staff-create-form" novalidate>
+                        <div class="field">
+                          <label for="staff-create-name">Name</label>
+                          <input
+                            id="staff-create-name"
+                            type="text"
+                            maxlength="32"
+                            placeholder="e.g. prof_alice"
+                            autocomplete="off"
+                            required
+                          />
+                        </div>
+                        <div class="field">
+                          <label for="staff-create-role">Role</label>
+                          <input
+                            id="staff-create-role"
+                            type="text"
+                            value="Teacher"
+                            readonly
+                          />
+                        </div>
+                        <div class="field">
+                          <span class="field-label">MetaMask wallet</span>
+                          <input id="staff-create-address" type="hidden" />
+                          <button type="button" class="btn btn-secondary btn-full" id="staff-fill-metamask-btn">
+                            Use MetaMask
+                          </button>
+                          <p class="muted-text" id="staff-create-address-preview" style="margin: 0.35rem 0 0; font-size: 0.8rem;">
+                            Connects your active MetaMask account automatically.
+                          </p>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full" id="staff-create-submit-btn">
+                          Create staff account
+                        </button>
+                      </form>
+                    </div>
+
+                    <div class="staff-inline-alert" id="staff-login-error" role="alert" hidden></div>
+                    <p class="muted-text" style="margin: 0.45rem 0 0; font-size: 0.78rem;">
+                      Detects Admin, approved Teacher, Pending, or new wallet automatically.
+                    </p>
+                  </div>
+                  </div>
+                </div>
+
+                <div id="student-created-screen" hidden>
+                  <div class="step-progress" aria-hidden="true">
+                    <span class="step-segment done"></span>
+                    <span class="step-segment done"></span>
+                  </div>
+                  <div class="auth-success-badge" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  </div>
+                  <p class="auth-eyebrow">STEP 2 OF 2 · STUDENT SETUP</p>
+                  <h2 class="auth-title">Your student profile is ready!</h2>
+                  <p class="auth-subtitle">
+                    You can open your dashboard now. Connect a wallet later if you need one.
+                  </p>
+
+                  <div class="auth-summary-box">
+                    <div class="auth-summary-left">
+                      <div class="auth-summary-avatar" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
+                      </div>
+                      <div style="min-width:0;">
+                        <strong id="created-nickname-display" style="display:block;">—</strong>
+                        <span class="muted-text" style="font-size:0.78rem;">Student profile saved on this device</span>
+                        <code id="created-address-display" style="display:block;font-size:0.75rem;color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;">—</code>
+                      </div>
+                    </div>
+                    <button type="button" class="copy-chip-btn" id="created-copy-btn" aria-label="Copy address" title="Copy address"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+                  </div>
+
+                  <button type="button" class="btn btn-primary btn-full" id="continue-student-dashboard-btn">
+                    Go to student dashboard →
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="role-cards-grid" hidden>
+            <div class="workspace-header-row" style="max-width: 640px; margin: 0 auto 1.25rem;">
+              <div>
+                <p class="workspace-eyebrow">Account</p>
+                <h2 class="workspace-title">My profile</h2>
+                <p class="workspace-subtitle">View your wallet identity, role, and active network details.</p>
+              </div>
+            </div>
+
+            <div class="profile-page-stack">
+              <div class="card profile-showcase-card" id="role-profile-card" hidden>
+                <div class="profile-hero-row">
+                  <div class="profile-avatar profile-avatar-lg" id="profile-avatar-initials" aria-hidden="true">CR</div>
+                  <div style="min-width: 0;">
+                    <h3 class="profile-display-name" id="role-nickname-display">—</h3>
+                    <span class="badge badge-indigo" id="role-status-badge">Not connected</span>
+                  </div>
+                </div>
+
+                <div class="profile-section">
+                  <span class="field-label">Wallet Address</span>
+                  <div class="wallet-address-box" style="margin: 0.4rem 0 0;">
+                    <code id="role-wallet-address" style="overflow-wrap: anywhere; word-break: break-all;">—</code>
+                    <button type="button" class="copy-chip-btn" id="profile-copy-btn" aria-label="Copy address" title="Copy address"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+                  </div>
+                </div>
+
+                <div class="profile-meta-grid" id="role-profile-details">
+                  <div class="profile-meta-tile">
+                    <span class="stat-label">Current Role</span>
+                    <strong id="role-effective-display">—</strong>
+                  </div>
+                  <div class="profile-meta-tile">
+                    <span class="stat-label">Network</span>
+                    <strong id="role-network-display">—</strong>
+                  </div>
+                </div>
+
+                <p class="muted-text" style="margin: 1rem 0 0; font-size: 0.78rem;">
+                  Token balances and transfers are stored on-chain (ERC-20). Roles and usernames are prototype-only and saved in this browser.
+                </p>
+              </div>
+
+            <div class="card" id="role-pending-card" hidden>
+              <h3>Waiting for approval</h3>
+              <p class="card-subtitle" id="role-pending-message">
+                Waiting for approval.
+              </p>
+              <div class="btn-row">
+                <button type="button" class="btn btn-secondary" id="check-status-btn">
+                  Check status
+                </button>
+                <button type="button" class="btn btn-secondary" id="pending-logout-btn">
+                  Logout
+                </button>
+              </div>
+            </div>
+
+            <div class="card" id="role-request-card" hidden>
+              <h3>No approved staff role found for this wallet</h3>
+              <p class="card-subtitle">
+                Enter a nickname (<strong>do not use real names or enrollment numbers</strong>) to request Teacher access, or return to student access.
+              </p>
+              <form id="role-request-form" novalidate>
+                <div class="field">
+                  <label for="role-nickname">Nickname</label>
+                  <input
+                    id="role-nickname"
+                    type="text"
+                    maxlength="32"
+                    placeholder="e.g. campus-owl"
+                    autocomplete="off"
+                    required
+                  />
+                </div>
+                <div class="field">
+                  <label for="role-choice">Role</label>
+                  <select id="role-choice" required>
+                    <option value="Teacher">Teacher</option>
+                    <option value="Student">Student</option>
+                  </select>
+                </div>
+                <div class="btn-row">
+                  <button type="submit" class="btn btn-primary" id="role-submit-btn">
+                    Request teacher access
+                  </button>
+                  <button type="button" class="btn btn-secondary" id="return-to-student-btn">
+                    Return to Student Access
+                  </button>
+                </div>
+              </form>
+            </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- View 6: Admin dashboard -->
+        <section class="view-section" id="view-admin" aria-label="Admin dashboard" hidden>
+          <div class="workspace-header-row">
+            <div>
+              <p class="workspace-eyebrow">Admin Workspace</p>
+              <h2 class="workspace-title">Campus overview</h2>
+              <p class="workspace-subtitle">Review access requests and oversee the campus points program.</p>
+            </div>
+          </div>
+
+          <div class="kpi-grid-3">
+            <article class="kpi-card">
+              <p class="kpi-card-label">Registered wallets</p>
+              <p class="kpi-card-value" id="admin-stat-wallets">0</p>
+              <p class="kpi-card-sub">Total supply: <span id="admin-stat-supply">—</span></p>
+            </article>
+            <article class="kpi-card" id="admin-kpi-pending-card" style="cursor: pointer;" title="Open pending requests">
+              <p class="kpi-card-label">Pending requests</p>
+              <p class="kpi-card-value" id="admin-stat-pending">0</p>
+              <p class="kpi-card-sub">Click to review →</p>
+            </article>
+            <article class="kpi-card">
+              <p class="kpi-card-label">Treasury balance</p>
+              <p class="kpi-card-value" id="admin-stat-balance">—</p>
+              <p class="kpi-card-sub">Available to distribute</p>
+            </article>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Registered Wallets, Roles &amp; Live Balances</h3>
+              <div class="btn-row">
+                <button type="button" class="btn btn-secondary btn-sm" id="admin-refresh-balances-btn">
+                  Refresh Balances
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" id="export-roles-btn">
+                  Export JSON
+                </button>
+                <label class="btn btn-secondary btn-sm file-btn" for="import-roles-input">
+                  Import JSON
+                  <input id="import-roles-input" type="file" accept="application/json,.json" hidden />
+                </label>
+              </div>
+            </div>
+            <p class="card-subtitle">
+              Saved roles and live CRS balances for the active network.
+            </p>
+            <div class="filter-bar">
+              <input
+                id="admin-search-input"
+                type="search"
+                placeholder="Search by nickname or address..."
+                aria-label="Search registered wallets"
+              />
+              <select id="admin-role-filter" aria-label="Filter by role">
+                <option value="all">All roles</option>
+                <option value="Teacher">Teacher</option>
+                <option value="Student">Student</option>
+                <option value="pending">Pending</option>
+                <option value="rejected">Rejected</option>
+              </select>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table" id="admin-directory-table">
+                <thead>
+                  <tr>
+                    <th>Username</th>
+                    <th>Wallet Address</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>CRS Balance</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-directory-list" aria-live="polite">
+                  <tr>
+                    <td colspan="5" class="activity-empty">No registered wallets yet.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- View 6b: Pending requests (Admin only) -->
+        <section class="view-section" id="view-requests" aria-label="Pending requests" hidden>
+          <div class="workspace-header-row">
+            <div>
+              <p class="workspace-eyebrow">Approvals</p>
+              <h2 class="workspace-title">Pending requests</h2>
+              <p class="workspace-subtitle">Review and approve or reject Teacher access requests.</p>
+            </div>
+            <span class="badge badge-success" id="admin-pending-count">0 pending</span>
+          </div>
+          <div class="card">
+            <ul class="role-list" id="admin-pending-list" aria-live="polite">
+              <li class="activity-empty">No pending role requests.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- View 7: Teacher overview -->
+        <section class="view-section" id="view-teacher" aria-label="Teacher overview" hidden>
+          <div class="workspace-header-row">
+            <div>
+              <p class="workspace-eyebrow">Teacher Workspace</p>
+              <h2 class="workspace-title">Teacher overview</h2>
+              <p class="workspace-subtitle">Manage your groups, track students, and reward contributions.</p>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" id="teacher-open-create-group-btn">+ Create group</button>
+              <button type="button" class="btn btn-secondary" id="teacher-goto-issue-btn">Send / check token</button>
+            </div>
+          </div>
+
+          <div id="teacher-overview-panel">
+            <div class="kpi-grid-3">
+              <article class="kpi-card">
+                <p class="kpi-card-label">Active groups</p>
+                <p class="kpi-card-value" id="teacher-group-count">0</p>
+                <p class="kpi-card-sub">Under your supervision</p>
+              </article>
+              <article class="kpi-card">
+                <p class="kpi-card-label">Students</p>
+                <p class="kpi-card-value" id="teacher-student-count">0</p>
+                <p class="kpi-card-sub">Across your active groups</p>
+              </article>
+              <article class="kpi-card">
+                <p class="kpi-card-label">Teacher balance</p>
+                <p class="kpi-card-value" id="teacher-own-balance">—</p>
+                <p class="kpi-card-sub"><span id="teacher-rewards-count">0</span> rewards issued</p>
+              </article>
+            </div>
+
+            <div class="card" style="margin-bottom: 1.25rem;">
+              <div class="card-header">
+                <h3>Existing Groups</h3>
+                <button type="button" class="btn btn-secondary btn-sm" id="teacher-refresh-btn">
+                  Refresh
+                </button>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table" id="teacher-groups-table">
+                  <thead>
+                    <tr>
+                      <th>Group Name</th>
+                      <th>Purpose</th>
+                      <th>Total Members</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="teacher-groups-table-body" aria-live="polite">
+                    <tr>
+                      <td colspan="4" class="activity-empty">No groups created yet. Click &ldquo;+ Create group&rdquo; to start.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card" id="teacher-distribute-card" style="margin-bottom: 1.25rem;" hidden>
+              <div class="card-header">
+                <div>
+                  <h3 id="distribute-group-title">Distribute Tokens</h3>
+                  <p class="card-subtitle" id="distribute-group-sub" style="margin: 0.2rem 0 0;">Send CRS tokens from your wallet to members of this group.</p>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" id="distribute-close-btn">Close</button>
+              </div>
+              <form id="distribute-all-form" class="inline-lookup-form" style="margin-bottom: 1rem;" novalidate>
+                <input
+                  id="distribute-amount-input"
+                  type="number"
+                  min="0"
+                  step="any"
+                  placeholder="Amount (CRS) to send to a member"
+                  aria-label="Amount in CRS"
+                  required
+                />
+                <button type="submit" class="btn btn-primary" id="distribute-all-btn">Send to all members</button>
+              </form>
+              <ul class="member-list" id="distribute-members-list" aria-live="polite"></ul>
+            </div>
+          </div>
+
+          <div id="teacher-create-group-screen" hidden>
+            <button type="button" class="auth-back-link" id="teacher-back-to-groups-btn" style="margin-bottom: 1rem;">
+              ← Back to Teacher overview
+            </button>
+            <div class="card" style="max-width: 720px;">
+              <h3>Create New Group</h3>
+              <p class="card-subtitle">
+                Set up a group for an event, academic activity, or volunteering drive and add students by username and address.
+              </p>
+              <form id="teacher-create-group-form" novalidate>
+                <div class="two-col-grid">
+                  <div class="field">
+                    <label for="group-name-input">Group Name</label>
+                    <input id="group-name-input" type="text" maxlength="40" placeholder="e.g. Campus Cleanup Drive" required />
+                  </div>
+                  <div class="field">
+                    <label for="group-kind-select">Group Category</label>
+                    <select id="group-kind-select" required>
+                      <option value="Event">Event</option>
+                      <option value="Academic">Academic</option>
+                      <option value="Volunteering">Volunteering</option>
+                      <option value="Mentoring">Mentoring</option>
+                      <option value="Class">Class</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="divider" style="margin: 1rem 0;"></div>
+
+                <h4 style="margin: 0 0 0.25rem;">Add Students to Group</h4>
+                <p class="card-subtitle" style="margin-bottom: 0.75rem;">
+                  Enter each student's username and wallet address to include them in this group.
+                </p>
+                <div class="two-col-grid" style="align-items: end; margin-bottom: 0.5rem;">
+                  <div class="field" style="margin-bottom: 0;">
+                    <label for="draft-student-username">Student Username</label>
+                    <input id="draft-student-username" type="text" maxlength="20" placeholder="e.g. rahul_01" autocomplete="off" />
+                  </div>
+                  <div class="field" style="margin-bottom: 0;">
+                    <label for="draft-student-address">Wallet Address</label>
+                    <input id="draft-student-address" type="text" placeholder="0x..." autocomplete="off" />
+                  </div>
+                </div>
+                <p class="field-error" id="draft-student-error" hidden></p>
+                <button type="button" class="btn btn-secondary btn-sm" id="draft-add-student-btn" style="margin: 0.5rem 0 0.9rem;">
+                  + Add student
+                </button>
+
+                <ul class="member-list" id="draft-students-list" style="margin-bottom: 1.25rem;">
+                  <li class="activity-empty">No students added yet. You can add students now or later.</li>
+                </ul>
+
+                <div class="btn-row">
+                  <button type="submit" class="btn btn-primary" id="teacher-create-submit-btn">Create Group</button>
+                  <button type="button" class="btn btn-secondary" id="teacher-cancel-create-btn">Cancel</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="card" id="teacher-student-directory-card" style="margin-top: 1.25rem;">
+            <div class="card-header">
+              <h3>Student List (Your Groups)</h3>
+            </div>
+            <p class="card-subtitle">
+              Search students in your groups and copy their username for login recovery.
+            </p>
+            <div class="filter-bar">
+              <input
+                id="teacher-student-search"
+                type="search"
+                placeholder="Search by username or address..."
+                aria-label="Search students in your groups"
+              />
+            </div>
+            <div class="table-wrap">
+              <table class="data-table" id="teacher-student-directory-table">
+                <thead>
+                  <tr>
+                    <th>Username</th>
+                    <th>Wallet Address</th>
+                    <th>Groups</th>
+                  </tr>
+                </thead>
+                <tbody id="teacher-student-directory-list" aria-live="polite">
+                  <tr>
+                    <td colspan="3" class="activity-empty">No students in your groups yet.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- View 8: Coordinator dashboard -->
+        <section class="view-section" id="view-coordinator" aria-label="Coordinator dashboard" hidden>
+          <div class="two-col-grid">
+            <div class="card">
+              <div class="card-header">
+                <h3>Your Coordinated Group(s)</h3>
+                <span class="badge badge-indigo" id="coord-balance-badge">—</span>
+              </div>
+              <p class="card-subtitle">
+                Groups where a teacher assigned you as coordinator, with live member balances.
+              </p>
+              <div class="group-list" id="coord-groups-list" aria-live="polite">
+                <p class="activity-empty">You are not assigned as coordinator of any group.</p>
+              </div>
+            </div>
+
+            <div class="card" id="coord-send-card">
+              <h3>Give points (from teacher limit)</h3>
+              <p class="card-subtitle">
+                Send CRS points to a student in your group from your teacher's balance within your limit.
+              </p>
+              <form id="coord-send-form" novalidate>
+                <div class="field">
+                  <label for="coord-group-select">Group</label>
+                  <select id="coord-group-select" required>
+                    <option value="">Select group...</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="coord-student-select">Student in Group</label>
+                  <select id="coord-student-select" required>
+                    <option value="">Select student...</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="coord-amount-input">Amount (CRS)</label>
+                  <input id="coord-amount-input" type="number" min="0" step="any" placeholder="10" required />
+                </div>
+                <button type="submit" class="btn btn-primary tx-action-btn" id="coord-send-btn">
+                  Give points
+                </button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- View 9: Student dashboard -->
+        <section class="view-section" id="view-student" aria-label="Student dashboard" hidden>
+          <div class="workspace-header-row">
+            <div>
+              <p class="workspace-eyebrow">Student Overview</p>
+              <h2 class="workspace-title">Welcome back, <span id="student-nickname-display">—</span></h2>
+              <p class="workspace-subtitle">Track your points and keep up with your campus groups.</p>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+            <div class="hero-balance-card" style="margin-bottom: 0;">
+              <p class="hero-balance-eyebrow">Available Balance</p>
+              <div class="hero-balance-row">
+                <span class="hero-balance-value" id="student-own-balance">—</span>
+                <span class="hero-balance-unit" id="student-unit">CRS</span>
+              </div>
+              <p class="hero-balance-earned">
+                ↗ Earned from staff: <strong id="student-earned-points">0 CRS</strong>
+              </p>
+              <button type="button" class="hero-balance-link" id="student-scroll-history-btn">
+                View points history →
+              </button>
+              <svg class="hero-orbit-decor" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+                <circle cx="80" cy="80" r="64" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+                <circle cx="80" cy="80" r="42" stroke="rgba(255,255,255,0.32)" stroke-width="1"/>
+                <circle cx="80" cy="80" r="26" fill="rgba(255,255,255,0.12)"/>
+                <path d="M80 68l16 7-16 7-16-7 16-7z" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M70 79v8c0 3 4.5 5 10 5s10-2 10-5v-8" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+                <circle cx="132" cy="48" r="3" fill="#FFFFFF"/>
+              </svg>
+            </div>
+
+            <div class="card" id="student-milestones-card">
+              <div class="card-header">
+                <h3>Achievement milestones</h3>
+                <span class="badge badge-indigo" id="student-milestone-count">0 / 3 reached</span>
+              </div>
+              <p class="card-subtitle" style="margin-bottom: 1rem;">
+                Earn CRS points from Admin or Teachers to unlock your campus milestones.
+              </p>
+              <div class="student-milestones-grid" id="student-milestones-bar">
+                <article class="student-ms-card" data-threshold="50">
+                  <div class="student-ms-head">
+                    <span class="student-ms-circle" aria-hidden="true">50</span>
+                    <span class="badge student-ms-status">Locked</span>
+                  </div>
+                  <h4 class="student-ms-title">Starter Achievement</h4>
+                  <p class="student-ms-desc">First campus contribution milestone.</p>
+                  <div class="student-ms-track" aria-hidden="true">
+                    <span class="student-ms-fill" style="width: 0%;"></span>
+                  </div>
+                  <p class="student-ms-caption">0 / 50 CRS</p>
+                </article>
+                <article class="student-ms-card" data-threshold="100">
+                  <div class="student-ms-head">
+                    <span class="student-ms-circle" aria-hidden="true">100</span>
+                    <span class="badge student-ms-status">Locked</span>
+                  </div>
+                  <h4 class="student-ms-title">Scholar Contribution</h4>
+                  <p class="student-ms-desc">Consistent academic &amp; campus impact.</p>
+                  <div class="student-ms-track" aria-hidden="true">
+                    <span class="student-ms-fill" style="width: 0%;"></span>
+                  </div>
+                  <p class="student-ms-caption">0 / 100 CRS</p>
+                </article>
+                <article class="student-ms-card" data-threshold="250">
+                  <div class="student-ms-head">
+                    <span class="student-ms-circle" aria-hidden="true">250</span>
+                    <span class="badge student-ms-status">Locked</span>
+                  </div>
+                  <h4 class="student-ms-title">Dean's Honor Reward</h4>
+                  <p class="student-ms-desc">Top-tier leadership &amp; recognition.</p>
+                  <div class="student-ms-track" aria-hidden="true">
+                    <span class="student-ms-fill" style="width: 0%;"></span>
+                  </div>
+                  <p class="student-ms-caption">0 / 250 CRS</p>
+                </article>
+              </div>
+              <p class="ui-only-note" id="student-readonly-notice" style="margin-top: 1rem;" hidden>
+                Students can only receive and view points.
+              </p>
+            </div>
+
+            <div class="card" id="student-send-card">
+              <h3>Optional Student Transfer</h3>
+              <p class="card-subtitle">
+                Transfer CRS from your own balance to another wallet.
+              </p>
+              <form id="student-send-form" novalidate>
+                <div class="field">
+                  <label for="student-recipient-input">Recipient Address</label>
+                  <input id="student-recipient-input" type="text" placeholder="0x..." autocomplete="off" required />
+                </div>
+                <div class="field">
+                  <label for="student-amount-input">Amount (CRS)</label>
+                  <input id="student-amount-input" type="number" min="0" step="any" placeholder="5" required />
+                </div>
+                <button type="submit" class="btn btn-primary tx-action-btn" id="student-send-btn">
+                  Transfer CRS
+                </button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- View 9b: Student Group / batch -->
+        <section class="view-section" id="view-student-groups" aria-label="Group or batch" hidden>
+          <div class="workspace-header-row">
+            <div>
+              <p class="workspace-eyebrow">Student Workspace</p>
+              <h2 class="workspace-title">Group / batch</h2>
+              <p class="workspace-subtitle">Classes, events, and batches you have joined with your teachers.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="group-list" id="student-groups-list" aria-live="polite">
+              <p class="activity-empty">You have not been added to any groups yet.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- View 9c: Student History -->
+        <section class="view-section" id="view-student-history" aria-label="Points history" hidden>
+          <div class="workspace-header-row">
+            <div>
+              <p class="workspace-eyebrow">Student Workspace</p>
+              <h2 class="workspace-title">History</h2>
+              <p class="workspace-subtitle">All incoming CRS token transfers recorded on-chain for your address.</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="student-refresh-btn">Refresh</button>
+          </div>
+          <div class="card" id="student-history-card">
+            <ul class="activity-list" id="student-history-list" aria-live="polite">
+              <li class="activity-empty">No transfers yet.</li>
+            </ul>
+          </div>
+        </section>
+        <!-- View 10: Fallback Page Not Found -->
+        <section class="view-section" id="view-not-found" aria-label="Page not found" hidden>
+          <div class="card" style="max-width: 460px; margin: 3rem auto; padding: 2rem;">
+            <div class="auth-role-icon" style="margin-bottom: 1rem;" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+            </div>
+            <p class="auth-eyebrow">Error 404</p>
+            <h2 class="auth-title" style="font-size: 1.65rem;">Page not found</h2>
+            <p class="card-subtitle">
+              This link doesn't match a page in Campus Reward System. Head back to your dashboard to continue.
+            </p>
+            <button type="button" class="btn btn-primary btn-full" id="not-found-home-btn">
+              Return to Dashboard →
+            </button>
+            <button type="button" class="auth-link-btn" id="not-found-login-btn">
+              ← Back to account access
+            </button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title" hidden>
+    <div class="modal-card">
+      <h3 id="confirm-modal-title">Confirm Action</h3>
+      <p id="confirm-modal-message">Are you sure?</p>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="confirm-modal-ok">Confirm</button>
+        <button type="button" class="btn btn-secondary" id="confirm-modal-cancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

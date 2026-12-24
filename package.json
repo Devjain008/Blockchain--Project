@@ -1,0 +1,21 @@
+{
+  "name": "campus-reward-system",
+  "version": "1.0.0",
+  "description": "Campus Reward System - College ERC-20 project",
+  "private": true,
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "clean": "hardhat clean"
+  },
+  "devDependencies": {
+    "hardhat": "2.26.3"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "5.2.0",
+    "ethers": "6.13.5"
+  }
+}
