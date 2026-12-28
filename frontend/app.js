@@ -3,6 +3,8 @@ import { CRS_CONFIG, STUDENT_TRANSFER_ENABLED } from "./config.js";
 
 const SEPOLIA_CHAIN_ID = "11155111";
 const SEPOLIA_EXPLORER_TX = "https://sepolia.etherscan.io/tx/";
+// Set to true in the future to re-enable Coordinator limit & Give points UI
+const COORDINATOR_FEATURE_ENABLED = false;
 
 const VIEW_TITLES = {
   dashboard: "Achievement dashboard",
@@ -719,6 +721,20 @@ function formatTxError(error) {
   if (rawMsg.includes("ERC20InvalidReceiver")) {
     return "Invalid recipient address.";
   }
+  if (
+    nestedCode === "NONCE_EXPIRED" ||
+    rawMsg.toLowerCase().includes("nonce too high") ||
+    rawMsg.toLowerCase().includes("nonce too low") ||
+    rawMsg.toLowerCase().includes("incorrect nonce")
+  ) {
+    return "MetaMask nonce is out of sync with your local Hardhat chain. Open MetaMask → Settings → Developer tools (or Advanced / Transactions) → Clear activity tab data, then try again.";
+  }
+  if (
+    nestedCode === "INSUFFICIENT_FUNDS" ||
+    rawMsg.toLowerCase().includes("insufficient funds")
+  ) {
+    return "Not enough test ETH for gas fees in this wallet.";
+  }
   if (!rawMsg || rawMsg.toLowerCase().includes("could not coalesce error")) {
     return "MetaMask request failed. Open MetaMask to check your account and network, then try again.";
   }
@@ -1049,6 +1065,46 @@ function validateNetworkAndContract() {
   return true;
 }
 
+async function getLocalEthBalance(address) {
+  const rpcUrl = CRS_CONFIG["31337"]?.rpcUrl || "http://127.0.0.1:8545";
+  const res = await fetch(rpcUrl, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      jsonrpc: "2.0",
+      method: "eth_getBalance",
+      params: [address, "latest"],
+      id: 1,
+    }),
+  });
+  const data = await res.json();
+  if (data.error || !data.result) return null;
+  return BigInt(data.result);
+}
+
+async function ensureLocalTestEth(address) {
+  if (state.chainId !== "31337" || !address) return false;
+  const rpcUrl = CRS_CONFIG["31337"]?.rpcUrl || "http://127.0.0.1:8545";
+  const tenEthHex = "0x8ac7230489e80000"; // 10 * 10^18 wei
+  try {
+    const res = await fetch(rpcUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        jsonrpc: "2.0",
+        method: "hardhat_setBalance",
+        params: [address, tenEthHex],
+        id: 1,
+      }),
+    });
+    if (!res.ok) return false;
+    const data = await res.json();
+    return !data.error;
+  } catch {
+    return false;
+  }
+}
+
 async function executeTransaction({
   pendingLabel,
   sendFn,
@@ -1067,10 +1123,22 @@ async function executeTransaction({
   if (!(await ensureAuthorizedAccount())) return;
 
   try {
-    const ethBal = await state.provider.getBalance(state.account);
-    if (ethBal === 0n) {
-      showBanner("Not enough test ETH for gas.", "error");
-      return;
+    if (state.chainId === "31337") {
+      // Read directly from Hardhat RPC to bypass stale MetaMask balance cache
+      const minGasEth = ethers.parseEther("0.05");
+      const localBal = await getLocalEthBalance(state.account);
+      if (localBal === null || localBal < minGasEth) {
+        await ensureLocalTestEth(state.account);
+      }
+    } else {
+      const ethBal = await state.provider.getBalance(state.account);
+      if (ethBal === 0n) {
+        showBanner(
+          `Not enough test ETH for gas in ${shortenAddress(state.account)}.`,
+          "error"
+        );
+        return;
+      }
     }
   } catch {
     // Proceed if balance pre-check RPC call fails transiently
@@ -1090,6 +1158,7 @@ async function executeTransaction({
     await refreshVisibleLookups();
     await onConfirmed(txHash);
   } catch (error) {
+    console.error("[CRS tx error]", error?.code, error?.error, error?.info, error);
     const reason = formatTxError(error);
     renderTxBanner("rejected", reason, txHash);
     addActivity("Transaction rejected/failed", reason, txHash, "Rejected");
@@ -2835,12 +2904,13 @@ function renderProfileDropdown({
   } else if (isTeacher) {
     addNav("Teacher overview", "teacher");
     addNav("Send / check token", "issue");
+    if (COORDINATOR_FEATURE_ENABLED) addNav("Coordinator limit", "allowance");
     addNav("My Profile", "roles");
   } else if (isStudent) {
     addNav("Student overview", "student");
     addNav("Group / batch", "student-groups");
     addNav("History", "student-history");
-    if (isCoord) addNav("Give points", "coordinator");
+    if (COORDINATOR_FEATURE_ENABLED && isCoord) addNav("Give points", "coordinator");
     addNav("My Profile", "roles");
   } else {
     addNav("Role status", "roles");
@@ -3047,7 +3117,8 @@ function updateRoleUI() {
   if (el.topbarLogoutBtn) el.topbarLogoutBtn.hidden = showSidebar;
   const studentRestricted = isStudentRestricted();
   const canIssue = !studentRestricted && (isAdmin || isTeacher || isCoord || isDemoWallet);
-  const canUseAllowance = !studentRestricted && (isTeacher || isCoord || isDemoWallet);
+  const canUseAllowance =
+    COORDINATOR_FEATURE_ENABLED && !studentRestricted && (isTeacher || isCoord || isDemoWallet);
 
   if (el.roleChip) {
     el.roleChip.textContent = `Role: ${role}`;
@@ -3058,7 +3129,7 @@ function updateRoleUI() {
     el.navDashboard.hidden = true;
     el.navIssue.hidden = !isDemoWallet;
     if (el.navBalance) el.navBalance.hidden = true;
-    el.navAllowance.hidden = !canUseAllowance || isTeacher;
+    el.navAllowance.hidden = !canUseAllowance;
     el.navAdmin.hidden = true;
     if (el.navRequests) el.navRequests.hidden = true;
     if (el.adminSendTeacherCard) el.adminSendTeacherCard.hidden = true;
@@ -3084,12 +3155,12 @@ function updateRoleUI() {
     const issueSendGrid = document.getElementById("issue-send-grid");
     if (issueSendGrid) issueSendGrid.classList.toggle("single-col", !isAdmin);
     el.navTeacher.hidden = !isTeacher;
-    if (el.navCoordinator) el.navCoordinator.hidden = !isCoord;
+    if (el.navCoordinator) el.navCoordinator.hidden = !(COORDINATOR_FEATURE_ENABLED && isCoord);
     el.navStudent.hidden = !isStudent;
     if (el.navStudentGroups) el.navStudentGroups.hidden = !isStudent;
     if (el.navStudentHistory) el.navStudentHistory.hidden = !isStudent;
     el.navIssue.hidden = !canIssue;
-    el.navAllowance.hidden = !canUseAllowance || isTeacher;
+    el.navAllowance.hidden = !canUseAllowance;
   }
 
   el.mentorSetCard.hidden = !(isAdmin || isTeacher || isDemoWallet);
@@ -3108,7 +3179,7 @@ function updateRoleUI() {
     !isUnregisteredOrPending &&
     ((state.activeView === "admin" && !isAdmin) ||
       (state.activeView === "teacher" && !isTeacher) ||
-      (state.activeView === "coordinator" && !isCoord) ||
+      (state.activeView === "coordinator" && !(COORDINATOR_FEATURE_ENABLED && isCoord)) ||
       (state.activeView === "student" && !isStudent) ||
       (state.activeView === "issue" && !canIssue) ||
       (state.activeView === "allowance" && !canUseAllowance))

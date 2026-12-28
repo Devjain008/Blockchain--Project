@@ -1,111 +1,158 @@
 # Campus Reward System (CRS)
 
-A college ERC-20 reward token prototype built with Solidity, OpenZeppelin Contracts, Hardhat, `ethers.js`, and a responsive plain HTML/CSS/JS frontend (no backend).
+**Team:** Blockbusters  
+**Submitted to:** Sreeman Sir
 
-## Tech Stack (Exact Versions)
+A college ERC-20 reward token prototype built with **Solidity**, **OpenZeppelin Contracts**, **Hardhat**, **ethers.js**, and a responsive plain **HTML/CSS/JS** frontend (no backend, no build step).
 
-- **Node.js**: `22.x` (`.nvmrc` and `package.json` `engines`)
-- **Solidity**: `0.8.20` (`hardhat.config.js`)
+---
+
+## Tech Stack
+
+- **Node.js**: `22.x`
+- **Solidity**: `0.8.20`
 - **Hardhat**: `2.26.3`
 - **OpenZeppelin Contracts**: `5.2.0` (`@openzeppelin/contracts`)
 - **ethers.js**: `6.13.5`
-- **Frontend**: Plain HTML/CSS/JS + MetaMask (and read-only `JsonRpcProvider` for view-only students)
+- **Frontend**: Plain HTML5, CSS3, Vanilla JS + MetaMask (and read-only `JsonRpcProvider` for view-only students)
+
+---
 
 ## Project Structure
 
 ```text
 .
 ├── contracts/
-│   └── CampusRewardToken.sol     # ERC-20 token ("Campus Reward System", CRS, 18 decimals, 1,000,000 fixed supply)
-├── test/
-│   └── CampusRewardToken.test.js # 9 Hardhat tests (metadata, transfer, approve, transferFrom, reverts, A/B/C & role flows)
+│   └── CampusRewardToken.sol     # Standard ERC-20 ("Campus Reward System", CRS, 18 dec, 1,000,000 fixed supply)
 ├── scripts/
-│   ├── deploy.js                 # Deploys token, prints deployment metrics, updates frontend/config.js by chainId
-│   └── fund.js                   # Local chain (31337) only: sets 10 test ETH via hardhat_setBalance for FUND_ADDRESSES
+│   ├── deploy.js                 # Deploys token, logs gas/fee, updates frontend/config.js by chainId
+│   └── fund.js                   # Local chain (31337) only: funds 10 test ETH via hardhat_setBalance
+├── test/
+│   └── CampusRewardToken.test.js # 9 automated Hardhat tests (metadata, transfer, approve/transferFrom, reverts, role flows)
 ├── frontend/
-│   ├── index.html                # Login-first responsive UI with desktop sidebar & mobile bottom nav
-│   ├── styles.css                # Bright academic theme with indigo/violet accents & fixed sidebar/header
-│   ├── app.js                    # Wallet/auth, role routing, dashboards, category rewards, coordinator limit, history
-│   └── config.js                 # Chain-keyed CRS_CONFIG (31337/Sepolia), STUDENT_TRANSFER_ENABLED, teachers & demoWallets
-├── hardhat.config.js             # Solidity 0.8.20 + Sepolia network config (reads .env)
-├── package.json
-├── package-lock.json
-├── .env.example
-├── .gitignore
-└── .nvmrc
+│   ├── index.html                # Responsive app shell (Login, Admin, Teacher, Student, Profile views)
+│   ├── styles.css                # Violet/indigo academic theme, custom dropdowns, floating toasts, milestone cards
+│   ├── app.js                    # Auth, role router, MetaMask lifecycle, read-only RPC, auto local gas helper, JSON backup
+│   └── config.js                 # Auto-generated config keyed by chainId (31337 / 11155111)
+├── Campus_Reward_System_Project_Report.pdf # Complete 19-page academic project report
+├── hardhat.config.js             # Solidity 0.8.20 + localhost & Sepolia network config
+├── .env.example                  # Template for SEPOLIA_RPC_URL & PRIVATE_KEY (never commit .env)
+└── .gitignore
 ```
 
-## What Is Implemented
+---
+
+## Active Features (Current Version)
 
 ### 1. Smart Contract (`contracts/CampusRewardToken.sol`)
-- Inherits OpenZeppelin `ERC20` with name `"Campus Reward System"`, symbol `"CRS"`, and `18` decimals.
-- Mints `INITIAL_SUPPLY = 1_000_000 * 10 ** 18` once in `constructor()` to `msg.sender`.
+- Inherits OpenZeppelin `ERC20` with name **`Campus Reward System`**, symbol **`CRS`**, and **`18` decimals**.
+- Mints fixed supply `INITIAL_SUPPLY = 1_000_000 * 10 ** 18` once in the constructor to the deployer (Admin).
 - No external `mint`, `burn`, `payable`, or `Ownable` functions.
+- Active local deployment (`frontend/config.js`):
+  - **Network:** Hardhat Localhost (`Chain ID 31337`)
+  - **Contract Address:** `0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512`
+  - **Admin (Deployer):** `0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266`
 
-### 2. Automated Tests (`test/CampusRewardToken.test.js`)
-Verified with `npx hardhat test` (**9 passing**):
-- Metadata (`name`, `symbol`, `decimals`) and initial supply minted to deployer
-- `transfer`, `approve`, and `transferFrom`
-- Reverts on insufficient balance, exceeded allowance, and zero-address receiver
-- Allowance revocation (`approve(spender, 0)`)
-- Full A → B → C acceptance flow (100 transfer, 50 approve, 30 `transferFrom`, 21 & 31 reverts, revoke)
-- Admin → Teacher (`500`) → Coordinator (`100`) → Student (`10`) flow + insufficient balance revert
+### 2. Three Active Roles
+- **Admin (Deployer — MetaMask):**
+  - **Admin overview**: Live supply, treasury balance, searchable registered wallets directory with live CRS balances, copy-icon buttons, and validated **Backup JSON / Restore JSON**.
+  - **Pending requests**: Approve, reject, or re-approve Teacher access requests.
+  - **Send / check token**: Check any wallet balance + equal-height **Send to Student** and **Send to Teacher** cards (with `100 / 250 / 500 CRS` quick presets).
+- **Teacher (Approved Staff — MetaMask or Name + Address):**
+  - **Teacher overview**: Summary KPIs, **Create New Group** form (`Event`, `Academic`, `Volunteering`, `Mentoring`, `Class`) with inline student addition, and **Existing Groups** table (clickable group name shows all members, live count, Distribute, and Remove).
+  - **Send / check token**: Check balances and send CRS rewards directly to students.
+- **Student (View-Only — Username + Wallet Address, no MetaMask needed):**
+  - **Student overview**: Live CRS balance, earned points from Admin/Teachers, and 3-column **50 / 100 / 250 CRS** achievement milestone progress cards.
+  - **Group / batch**: View groups joined.
+  - **History**: On-chain transfer history loaded via read-only `JsonRpcProvider`.
+  - When `STUDENT_TRANSFER_ENABLED = false`, student transfer/approve controls stay hidden and blocked.
+- **Profile Dropdown (Top-Right Avatar):** Contains user name, role badge, copyable address, **My Profile**, **Switch account** (staff), and **Sign out**.
 
-### 3. Deployment & Local Funding Scripts
-- `scripts/deploy.js`: Deploys `CampusRewardToken`, logs contract address, chain ID, tx hash, block number, gas estimate, gas used, and actual fee, and writes `CRS_CONFIG[chainId]` (preserving `teachers`, `demoWallets`, and `STUDENT_TRANSFER_ENABLED`) to `frontend/config.js`.
-- `scripts/fund.js`: Local chain (`31337`) only. Uses `hardhat_setBalance` to fund comma-separated addresses in `FUND_ADDRESSES` with `10` test ETH (or `FUND_AMOUNT`):
-  ```powershell
-  $env:FUND_ADDRESSES="0x23EEb479B6bE2adDCcdAa5D171e8d7435b21e052"; npx hardhat run scripts/fund.js --network localhost
-  ```
+> **Note on Coordinator Feature:** The smart contract natively supports ERC-20 `approve` / `transferFrom` (covered by the automated tests), while the Coordinator UI (`Coordinator limit` & `Give points`) is currently turned off via `COORDINATOR_FEATURE_ENABLED = false` in `frontend/app.js` to keep the interface simple. Change it to `true` anytime to re-enable it.
 
-### 4. Login-First Frontend (`frontend/`)
-- **Login Screen**: Shown first with **Student login** (pick a saved nickname or register a new nickname generating a view-only address via `ethers.Wallet.createRandom().address`—private key never stored; optional MetaMask link) and **Staff login (MetaMask)**.
-- **Three Roles Only**:
-  - **Admin** (deployer address in `config.js`): Dashboard (total supply, own balance, activity history with tx hash & status), Admin dashboard (approve/reject Teacher requests, registered users with live CRS balances, send CRS to approved Teachers, JSON export/import), Issue reward, Wallet balance, Coordinator limit.
-  - **Teacher** (approved via Admin): Dashboard (own balance), Groups (create Class/Event groups, add approved students, flag one MetaMask-connected student as group coordinator, view student balance & earned points + `50/100/250 CRS` milestones), Issue reward (**Volunteering** `10`, **Academic** `20`, **Mentoring** `15` editable defaults, Preview → Confirm/Cancel, session-only category receipt), Coordinator limit (set, automatic remaining limit check, remove limit).
-  - **Student**: Profile (nickname, address + Copy button), Balance, Earned points (counted from Admin or configured `teachers` in `config.js`), `50/100/250 CRS` milestones, Transfer history (loaded via read-only `JsonRpcProvider` without MetaMask), and **Exit profile** / **Logout**. When `STUDENT_TRANSFER_ENABLED = false`, free send and approve controls are hidden and blocked before MetaMask opens.
-  - **Coordinator Group Flag**: A MetaMask-connected student flagged as coordinator on a group sees one extra page (**Give points**) to send CRS to students in that group via `transferFrom` from the Teacher's balance within their remaining limit.
-- **Wallet & Network Safety**:
-  - `wallet_requestPermissions` + `eth_requestAccounts` on Connect; `accountsChanged` logs out automatically.
-  - Unsupported network detection with **Switch network** (`wallet_switchEthereumChain` + `wallet_addEthereumChain` for `31337`) and disabled write actions.
-  - Stale contract check (`getCode === "0x"`), pre-MetaMask ETH gas & CRS balance checks, duplicate-submit locking, and clear error messages.
+### 3. Safety & Developer Experience
+- **Auto Local Gas Helper (`ensureLocalTestEth`)**: Strictly on local chain `31337`, reads the sender's ETH balance directly from Hardhat RPC and tops up `10 test ETH` via `hardhat_setBalance` if below `0.05 ETH` (bypasses stale MetaMask `0 ETH` cache).
+- **Pre-Transaction Guards**: Unsupported network warning + **Switch network**, stale contract bytecode check (`getCode`), duplicate-click lock, and clear messages for MetaMask errors (`4001`, `4100`, `-32002`, and nonce mismatch).
+- **Floating Notifications**: 2-second auto-dismiss toasts (click anywhere to close) that do not shift page layout.
 
-## New-PC Setup & Running Locally
+---
 
-1. **Install dependencies** (Node.js `22.x`):
+## How to Run Locally (Windows PowerShell)
+
+### 1. Install dependencies
+```powershell
+npm install
+```
+
+### 2. Compile & run automated tests (9 / 9 passing)
+```powershell
+npx hardhat compile
+npx hardhat test
+```
+
+### 3. Start the app (open 3 separate PowerShell terminals)
+
+**Terminal 1 — Start local blockchain** *(keep open)*:
+```powershell
+npx hardhat node
+```
+
+**Terminal 2 — Deploy CRS smart contract**:
+```powershell
+npx hardhat run scripts/deploy.js --network localhost
+```
+
+**Terminal 3 — Start frontend website**:
+```powershell
+npx http-server frontend -p 3000 -c-1
+```
+
+Open **`http://localhost:3000`** in your browser.
+
+---
+
+## MetaMask Setup (First Time)
+
+1. **Add Hardhat Local network** in MetaMask:
+   - **Network Name:** `Hardhat Local`
+   - **RPC URL:** `http://127.0.0.1:8545`
+   - **Chain ID:** `31337`
+   - **Currency Symbol:** `ETH`
+2. **Import Admin Account:** Copy **Account #0's private key** printed by `npx hardhat node` and import it into MetaMask.
+3. *(Optional)* **Import CRS Token** so MetaMask displays **`CRS`** instead of `Unknown`:
+   - Go to **Tokens → Import tokens** and paste the address from `frontend/config.js` (currently `0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512`).
+4. *(Optional)* **Manually fund test ETH on local chain `31337`:**
    ```powershell
-   npm ci
+   $env:FUND_ADDRESSES="0xYOUR_WALLET_ADDRESS"
+   npx hardhat run scripts/fund.js --network localhost
    ```
-2. **Compile & run tests**:
-   ```powershell
-   npx hardhat compile
-   npx hardhat test
-   ```
-3. **Start local node (Terminal 1)**:
-   ```powershell
-   npx hardhat node
-   ```
-4. **Deploy contract (Terminal 2)**:
-   ```powershell
-   npx hardhat run scripts/deploy.js --network localhost
-   ```
-5. **Serve the frontend (Terminal 2)**:
-   ```powershell
-   npx serve frontend
-   ```
-6. **MetaMask setup**: Connect to `Hardhat Local` (`http://127.0.0.1:8545`, Chain ID `31337`), import Account #0 (`0xf39F...2266`) for Admin, and import the `CRS` token address from `frontend/config.js`.
 
-## Sepolia Deployment & Vercel Hosting
+---
 
-1. Copy `.env.example` to `.env` and set `RPC_URL` and `PRIVATE_KEY` (dedicated test wallet; never commit `.env`).
-2. Deploy to Sepolia:
+## Troubleshooting
+
+- **"MetaMask nonce is out of sync" / Transaction rejected after restarting Hardhat:**
+  - Open MetaMask → **Settings → Developer tools** (or **Advanced** / **Transactions**) → **Clear activity tab data** (or switch network to Ethereum and back to **Hardhat Local**).
+- **"Stale contract detected":**
+  - Re-run `npx hardhat run scripts/deploy.js --network localhost` and hard-refresh the browser (`Ctrl + F5`).
+- **Port `3000` already in use:**
+  - Start the frontend on another port, e.g., `npx http-server frontend -p 3001 -c-1`, and open `http://localhost:3001`.
+
+---
+
+## Sepolia Deployment & Static Hosting
+
+1. Copy `.env.example` to `.env` and fill in your `SEPOLIA_RPC_URL` / `RPC_URL` and test `PRIVATE_KEY` (never commit `.env`).
+2. Deploy:
    ```powershell
    npx hardhat run scripts/deploy.js --network sepolia
    ```
-3. Host `frontend/` on Vercel (Root Directory: `frontend`, static site with no build command).
+3. Host `frontend/` on **Vercel** (Root Directory: `frontend`, no build command needed).
+
+---
 
 ## Prototype Limitations
 
-- **UI-Only Roles & Student Blocking**: Roles (`Admin`, `Teacher`, `Student`), group memberships, and student transfer blocking (`STUDENT_TRANSFER_ENABLED = false`) are enforced in the frontend only. `CampusRewardToken.sol` is a standard ERC-20 contract without on-chain role restrictions.
-- **Browser-Local Storage**: Role registrations and groups are stored in `localStorage` (keyed by `chainId` and `contractAddress`), so they live in one browser unless moved via **Export JSON** / **Import JSON**.
-- **Privacy**: Only use pseudonymous nicknames—never store real names or enrollment numbers.
+- **Browser-Local Metadata:** Usernames, teacher requests, and groups are stored in `localStorage` per browser origin. Use **Backup JSON / Restore JSON** on **Admin overview** to transfer data between devices.
+- **UI-Only Role Checks:** `CampusRewardToken.sol` is a standard ERC-20 without on-chain role modifiers. Production deployments should add on-chain `AccessControl` and a backend (see `Campus_Reward_System_Project_Report.pdf`).
+- **Privacy & Scope:** Never store real names, passwords, emails, or enrollment numbers. CRS is a test/academic token with no monetary value.
